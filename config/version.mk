@@ -5,8 +5,21 @@ DESCARTES_VERSION := 1.1
 DESCARTES_BUILD_TYPE ?= UNOFFICIAL
 DESCARTES_MAINTAINER ?=
 
+ifeq ($(WITH_GMS),true)
+ifeq (,$(wildcard vendor/gms vendor/partner_gms))
+$(warning WITH_GMS is true but vendor/gms is missing, building vanilla)
+WITH_GMS := false
+endif
+endif
+
+ifeq ($(WITH_GMS),true)
+DESCARTES_PACKAGE_TYPE := GAPPS
+else
+DESCARTES_PACKAGE_TYPE := VANILLA
+endif
+
 # Internal version
-LINEAGE_VERSION := DescartesOS-$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(shell date +%Y%m%d)-$(LINEAGE_BUILD)-v$(DESCARTES_VERSION)
+LINEAGE_VERSION := DescartesOS-$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(shell date +%Y%m%d)-$(LINEAGE_BUILD)-v$(DESCARTES_VERSION)-$(DESCARTES_PACKAGE_TYPE)
 
 # Display version
 LINEAGE_DISPLAY_VERSION := v$(DESCARTES_VERSION)-$(shell date +%Y%m%d)
@@ -18,6 +31,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.crdroid.version=$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR) \
     ro.descartes.version=$(DESCARTES_VERSION) \
     ro.descartes.buildtype=$(DESCARTES_BUILD_TYPE) \
+    ro.descartes.packagetype=$(DESCARTES_PACKAGE_TYPE) \
     ro.descartes.device=$(LINEAGE_BUILD)
 
 ifneq ($(DESCARTES_MAINTAINER),)
