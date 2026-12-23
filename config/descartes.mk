@@ -51,7 +51,6 @@ PRODUCT_PACKAGES += \
     LockStyles \
     OmniJaws \
     OmniStyle \
-    Sonora
 
 ifneq ($(TARGET_DISABLE_MATLOG),true)
 PRODUCT_PACKAGES += \
